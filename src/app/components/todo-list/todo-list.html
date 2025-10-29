@@ -1,0 +1,6 @@
+<mat-selection-list #todoList>
+  @for (todo of todos(); track todo) {
+  <app-todo-item [todo]="todo" />
+
+  }
+</mat-selection-list>
