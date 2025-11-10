@@ -1,6 +1,19 @@
 <mat-selection-list #todoList>
-  @for (todo of todos(); track todo) {
-  <app-todo-item [todo]="todo" />
-
+  @if (todos().length) { @for (todo of todos(); track todo) {
+  <div class="todo-item-container">
+    <mat-list-option [selected]="todo.completed" class="todo-item">{{
+      todo.title
+    }}</mat-list-option>
+    <button
+      matIconButton
+      aria-label="Delete todo"
+      class="todo-item-delete-button"
+      (click)="deleteTodo(todo.id)"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  } } @else {
+  <p class="empty-message">No todos yet</p>
   }
 </mat-selection-list>
